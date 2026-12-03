@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt สร้างเว็บฟอร์ม FG6 - ธันวาคม 2569</title>
+<style>
+body{font-family:sans-serif;max-width:800px;margin:0 auto;padding:20px;line-height:1.8;color:#222;background:#fff}
+h1{color:#e91e63;font-size:22px}
+h2{color:#c2185b;border-bottom:2px solid #f8bbd0;padding-bottom:6px;margin-top:28px;font-size:18px}
+h3{color:#333;font-size:16px}
+ul{padding-left:20px}
+li{margin:6px 0}
+.code{background:#fdf2f5;border:1px solid #f8bbd0;border-radius:10px;padding:14px}
+.warn{background:#fff3e0;border-left:4px solid #ff9800;padding:12px;border-radius:6px}
+.led{background:#000;color:#ff2222;padding:10px;text-align:center;font-weight:bold;letter-spacing:3px;border-radius:8px;overflow:hidden;white-space:nowrap}
+</style>
+</head>
+<body>
+<h1>Prompt สร้างเว็บฟอร์ม FG6 - ส่งและรับคืน เดือนธันวาคม 2569</h1>
+<p>สร้างเว็บฟอร์มสำหรับบันทึกการส่งและรับคืนสินค้า FG6 ประจำเดือนธันวาคม 2569 สำหรับใช้บนมือถือเป็นหลัก ดีไซน์น่ารัก โทนสีชมพูของ WACOAL ใช้งานง่าย กดกรอกตัวเลขได้อย่างเดียว ไม่ซับซ้อน ข้อมูลต้องบันทึกไว้ได้ ปิดเปิดเว็บแล้วข้อมูลไม่หาย</p>
+<p><b>โครงสร้างเว็บมี 3 ส่วน เรียงตามนี้:</b> 1. งานขาย 8 งาน / 2. ส่วน สรีราภรณ์ / แฟค / เจ้าเหมา / 3. ส่วนสรุปรวมทั้งเดือน<br>ห้ามเพิ่มส่วนอื่น ห้ามเพิ่มช่องอื่น ห้ามเพิ่มข้อความอธิบายอื่น อะไรที่ไม่ได้ระบุ ไม่ต้องเพิ่ม จะเพิ่มเดี๋ยวบอกเอง</p>
+
+<h2>1. งานขาย 8 งาน - ต้องครบ 8 งาน ห้ามหาย</h2>
+<ul>
+<li>พาราไดซ์ พาร์ค - 01-31 ธันวาคม 2569</li>
+<li>แจส ประเวศ - 02-13 ธันวาคม 2569</li>
+<li>ICC FAIR - 05-06 ธันวาคม 2569</li>
+<li>ฐานเพชรนนท์ นนทบุรี - 09-13 ธันวาคม 2569</li>
+<li>ตลาดเอซี สายไหม - 15-20 ธันวาคม 2569</li>
+<li>WACOAL CLEARANCE SALE - 20 ธันวาคม 2569</li>
+<li>ก. พาณิชย์ - 23-25 ธันวาคม 2569</li>
+<li>สหกรุ๊ปบินทร์บุรี - 24-27 ธันวาคม 2569</li>
+</ul>
+<p><b>แต่ละงาน แต่ละแถวมีแค่ 5 อย่าง:</b> ประเภทสินค้า / จำนวนตัว (ส่ง) / จำนวนกล่อง (ส่ง) / จำนวนตัวรับคืน / จำนวนกล่องรับคืน<br><b>ลำดับช่อง:</b> จำนวนตัว ก่อน จำนวนกล่อง เสมอ<br><b>ห้ามมี:</b> ช่องรหัสสินค้า ช่องหมายเหตุ</p>
+<p><b>ประเภทสินค้า งาน 8 งาน มี 4 อย่าง:</b> ชุดชั้นในบีมี / ชุดเด็ก / ยูนิฟอร์ม / ชุดชั้นในเวียนนา</p>
+
+<h2>2. วิธีเลือกประเภทสินค้า - ห้ามใช้ dropdown</h2>
+<div class="warn">ห้ามใช้ &lt;select&gt;, &lt;option&gt;, dropdown ของเบราว์เซอร์, modal, popover เพราะเคยกดแล้วค้าง เลือกไม่ได้ ให้ใช้ปุ่มกดเท่านั้น</div>
+<ul>
+<li>ปกติโชว์ปุ่มแค่ 1 ปุ่ม คืออันที่เลือกอยู่ พื้นสีชมพูเข้ม ตัวหนังสือสีขาว</li>
+<li>ห้ามโชว์ 4 ปุ่มพร้อมกันตอนปกติ มันรก เกะกะ</li>
+<li>กดปุ่มที่เลือกอยู่ จะขยายออกมาโชว์ตัวเลือกอื่น ปุ่มที่ยังไม่เลือกเป็นขาวดำเท่านั้น พื้นขาว ตัวหนังสือดำ ขอบเทา ห้ามมีสีชมพู สีฟ้า สีพาสเทล</li>
+<li>กดเลือกอันใหม่แล้ว หุบกลับเหลือโชว์แค่ 1 ปุ่มทันที</li>
+</ul>
+
+<h2>3. ตัววิ่ง LED ปิด JOB - ขึ้นทีละงาน</h2>
+<p>งานไหนกรอกจำนวนส่งครบทุกแถวแล้ว (ทุกแถวมีจำนวนตัวและจำนวนกล่องมากกว่า 0) ให้แสดงตัววิ่ง LED ใต้หัวข้องานนั้นทันที ไม่ต้องรอครบทุกงาน ถ้างานไหนยังไม่ครบ ไม่ต้องขึ้น</p>
+<div class="led">ปิด JOB &nbsp; • &nbsp; ปิด JOB &nbsp; • &nbsp; ปิด JOB</div>
+
+<h2>4. ส่วน สรีราภรณ์ / แฟค / เจ้าเหมา</h2>
+<ul>
+<li>ชื่อร้าน: สรีราภรณ์ / แฟค / เจ้าเหมา</li>
+<li><b>ห้ามมีช่องวันที่ในส่วนนี้</b> ลบออกทั้งหมด</li>
+<li>แต่ละแถวมีแค่ 3 อย่าง: ประเภทสินค้า / จำนวนตัว / จำนวนกล่อง</li>
+<li>ไม่มีช่องรับคืน ห้ามมีช่องจำนวนรับคืน</li>
+<li>ห้ามมีช่องรหัสสินค้า ห้ามมีช่องหมายเหตุ</li>
+<li>ประเภทสินค้ามี 3 อย่าง: ชุดชั้นในบีมี / ชุดเด็ก / ยูนิฟอร์ม (ห้ามมีเวียนนา)</li>
+<li>วิธีเลือกประเภทแบบเดียวกับด้านบน โชว์อันเดียว กดแล้วขยายแล้วหุบ</li>
+<li>ถ้ากรอกครบทุกแถว ให้ขึ้นตัววิ่ง LED ปิด JOB ของส่วนนี้แยกกัน</li>
+</ul>
+
+<h2>5. สรุปรวมทั้งเดือน - อยู่ล่างสุด แยก 2 กล่อง คิดอัตโนมัติ</h2>
+<div class="code">
+<b>กล่องที่ 1 - สรุปรวมงาน 8 งาน:</b><br>ส่งไปทั้งหมด: กี่ตัว, กี่กล่อง<br>รับคืนทั้งหมด: กี่ตัว, กี่กล่อง<br><br>
+<b>กล่องที่ 2 - สรุปรวม สรีราภรณ์ / แฟค / เจ้าเหมา (แยกต่างหาก):</b><br>ส่งไปทั้งหมด: กี่ตัว, กี่กล่อง<br>ไม่มีสินค้ารับคืน ไม่ต้องโชว์ช่องรับคืน ไม่ต้องใส่เลข 0 สำหรับรับคืน
+</div>
+
+<h2>6. สิ่งที่ห้ามทำเด็ดขาด</h2>
+<ul>
+<li>ห้ามมีช่องรหัสสินค้า</li>
+<li>ห้ามมีช่องหมายเหตุ</li>
+<li>ห้ามมีช่องวันที่ในส่วนสรีราภรณ์</li>
+<li>ห้ามใช้ dropdown / select เลือกประเภทสินค้า</li>
+<li>ห้ามโชว์ปุ่มประเภทสินค้า 4 ปุ่มพร้อมกันตอนปกติ</li>
+<li>ห้ามเพิ่มช่องอื่น ข้อความอื่น ปุ่มอื่น ที่ไม่ได้ระบุ</li>
+<li>ห้ามเปลี่ยนชื่อและวันที่ของ 8 งาน</li>
+<li>ห้ามใส่ปุ่มพิมพ์ ปุ่ม Print ปุ่ม Save as PDF</li>
+</ul>
+<p><b>ดีไซน์:</b> โทนสีชมพู น่ารัก สะอาด อ่านง่ายบนมือถือ ปุ่มกดใหญ่พอแตะ ตัวเลขกรอกเป็นตัวเลขเท่านั้น</p>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</html>
